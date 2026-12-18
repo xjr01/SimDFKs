@@ -1,6 +1,8 @@
 # SimDFKs: Divergence-Free Kernels as Spatial Representations for Flow Simulations
 
-Jingrui Xing, Yizao Tang, Xingyu Ni, Mengyu Chu, and Baoquan Chen
+Jingrui Xing<sup>&#42;</sup>, Yizao Tang<sup>&#42;</sup>, Xingyu Ni<sup>†</sup>, Mengyu Chu<sup>†</sup>, and Baoquan Chen<sup>†</sup>
+
+<sup>&#42;</sup> Equal contribution · <sup>†</sup> Corresponding authors
 
 [Paper (PDF)](https://xjr01.github.io/files/SimDFKs.pdf) · [Project page source](index.html)
 
