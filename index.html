@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimDFKs: Divergence-Free Kernels as Spatial Representations for Flow Simulations</title>
+  <meta name="description" content="SimDFKs evolves continuous, divergence-free velocity fields for 2D and 3D fluid simulation and recovers flow sequences from sparse vorticity observations.">
+  <meta name="author" content="Jingrui Xing, Yizao Tang, Xingyu Ni, Mengyu Chu, Baoquan Chen">
+  <meta name="citation_title" content="SimDFKs: Divergence-Free Kernels as Spatial Representations for Flow Simulations">
+  <meta name="citation_author" content="Xing, Jingrui">
+  <meta name="citation_author" content="Tang, Yizao">
+  <meta name="citation_author" content="Ni, Xingyu">
+  <meta name="citation_author" content="Chu, Mengyu">
+  <meta name="citation_author" content="Chen, Baoquan">
+  <meta name="citation_pdf_url" content="static/paper/SimDFKs.pdf">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/demos.js"></script>
+  <script defer src="static/js/playback.js"></script>
+  <script defer src="static/js/app.js"></script>
+  <script defer src="static/js/citation.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#abstract">Skip to abstract</a>
+  <header class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">SimDFKs: <span>Divergence-Free</span> Kernels as Spatial Representations for Flow Simulations</h1>
+        <div class="publication-authors is-size-5">
+          <span class="author-block"><a href="https://xjr01.github.io/">Jingrui Xing</a><sup>1,*</sup>,</span>
+          <span class="author-block"><a href="https://skytang0205.github.io/">Yizao Tang</a><sup>1,*</sup>,</span>
+          <span class="author-block"><a href="https://starryuniv.cn/">Xingyu Ni</a><sup>2</sup>,</span>
+          <span class="author-block"><a href="https://rachelcmy.github.io/">Mengyu Chu</a><sup>3,†</sup>,</span>
+          <span class="author-block"><a href="https://baoquanchen.info/">Baoquan Chen</a><sup>3,†</sup></span>
+        </div>
+        <div class="affiliations">
+          <p><sup>1</sup>School of Intelligence Science and Technology, Peking University, Beijing, China</p>
+          <p><sup>2</sup>Inria, Palaiseau, France</p>
+          <p><sup>3</sup>State Key Laboratory of General Artificial Intelligence, Peking University, Beijing, China</p>
+        </div>
+        <p class="author-notes"><span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding authors</span></p>
+        <div class="publication-links">
+          <a class="button is-rounded is-dark" href="static/paper/SimDFKs.pdf" target="_blank" rel="noopener" aria-label="Paper (PDF, opens in a new tab)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6"/></svg>
+            <span>Paper</span>
+          </a>
+          <a class="button is-rounded is-dark" href="#demos">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path fill="currentColor" stroke="none" d="m10 8 6 4-6 4Z"/></svg>
+            <span>Videos</span>
+          </a>
+          <a class="button is-rounded is-dark" href="#citation">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 19v-7q0-7 8-8v3q-4 1-4 5h4v7Zm11 0v-7q0-7 8-8v3q-4 1-4 5h4v7Z"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <figure class="hero teaser">
+      <div class="teaser-frame">
+        <video id="hero-video" width="1920" height="864" preload="none" muted loop playsinline
+          poster="static/images/karman-ours.jpg" src="static/videos/karman-ours.mp4"
+          aria-label="Red and blue vortices shed alternately behind a circular cylinder"></video>
+        <button type="button" id="hero-toggle" aria-label="Play preview" hidden></button>
+      </div>
+      <figcaption class="subtitle has-text-centered">
+        SimDFKs captures the alternating vortices in a <a href="#karman">Kármán vortex street</a>.
+      </figcaption>
+    </figure>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-heading">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3 has-text-centered" id="abstract-heading">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>Fluid dynamics has posed enduring challenges in computational physics and computer graphics, where resolving rich, multiscale flow structures demands spatial representations that are both expressive and computationally efficient. Recent studies have shown that kernel-based spatial representations, which approximate flow fields as superpositions of localized basis functions, can outperform implicit neural representations (INRs) in both flow reconstruction and simulation while retaining a compact continuous parameterization.</p>
+              <p>In this work, we extend divergence-free kernels (DFKs) from flow reconstruction to forward fluid simulation, introducing a key reformulation that makes evolving the continuous representation under PDEs practical and stable. Building on this representation, our optimization-based framework evolves the kernel parameters under advection, external forces, and complex boundary conditions while preserving incompressibility by construction. Our reformulation retains the compactness and expressiveness of the original DFK formulation while substantially improving the efficiency and numerical accuracy of derivative-sensitive PDE optimization.</p>
+              <p>Without requiring training on precomputed data, our method produces high-quality forward simulations of a variety of 2D and 3D fluid phenomena from given initial conditions. The same framework also enables simulation recovery, i.e., reconstructing a fluid-dynamics-consistent flow field sequence from sparse vorticity observations of results produced by an existing solver. This capability is not directly available to conventional forward numerical solvers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="section" aria-labelledby="videos-heading">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="videos-heading">Videos</h2>
+        <p class="videos-intro">Ten scenes cover 2D and 3D forward simulation and flow recovery. Each comparison plays all methods on a shared video timeline. Select a frame to play or pause, or expand a single video for a closer look.</p>
+        <nav class="chapters-nav" aria-label="Video topics">
+          <a href="#vortices">Vortices</a>
+          <a href="#boundaries">Boundaries</a>
+          <a href="#incompressibility">Incompressibility</a>
+          <a href="#smoke">Smoke</a>
+          <a href="#harmonic">Harmonic components</a>
+          <a href="#recovery">Recovery</a>
+        </nav>
+        <div id="chapters"></div>
+        <noscript>Enable JavaScript to view the synchronized video comparisons.</noscript>
+      </div>
+    </section>
+
+    <section class="section" id="citation" aria-labelledby="citation-heading">
+      <div class="container is-max-desktop">
+        <div class="citation-heading">
+          <h2 class="title is-3" id="citation-heading">Citation</h2>
+          <button class="button is-rounded is-small" type="button" id="copy-citation" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+            <span aria-live="polite">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre><code id="bibtex">@inproceedings{xing2027simdfks,
+  title     = {{SimDFKs}: Divergence-Free Kernels as Spatial Representations for Flow Simulations},
+  author    = {Xing, Jingrui and Tang, Yizao and Ni, Xingyu and Chu, Mengyu and Chen, Baoquan},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer has-text-centered">
+    <a href="#top">Back to top ↑</a>
+    <p>Website adapted from <a href="https://github.com/xjr01/GaussianFluids">Gaussian Fluids</a> and
+      <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+</body>
+</html>
