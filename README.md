@@ -4,7 +4,7 @@ Jingrui Xing, Yizao Tang, Xingyu Ni, Mengyu Chu, and Baoquan Chen
 
 [Paper (PDF)](static/paper/SimDFKs.pdf) · [Project page source](index.html)
 
-This repository contains the project page, the paper, and 27 videos across ten simulation and recovery scenes. The page loads its fonts, styles, scripts, posters, and videos locally. Open `index.html` to preview it. There is no build step, package installation, or Git LFS dependency.
+This repository contains the project page, the paper, a synchronized teaser, and 27 videos across ten simulation and recovery scenes. The page loads its fonts, styles, scripts, posters, and videos locally. Open `index.html` to preview it. There is no build step, package installation, or Git LFS dependency.
 
 ## Publish with GitHub Pages
 
@@ -18,7 +18,9 @@ The videos cover vortex preservation, solid boundaries, incompressibility, buoya
 
 ## Maintenance
 
-Edit the paper metadata, abstract, and citation in `index.html`. Scene descriptions, clip IDs, dimensions, durations, and frame rates live in `static/js/demos.js`. Each ID matches an MP4 in `static/videos/` and a poster in `static/images/`. The Kármán teaser reuses the SimDFKs comparison clip.
+Edit the paper metadata, abstract, and citation in `index.html`. Scene descriptions, clip IDs, dimensions, durations, and frame rates live in `static/js/demos.js`. Each ID matches an MP4 in `static/videos/` and a poster in `static/images/`.
+
+The teaser combines `rings-ours`, `rings-gaussian`, and `rings-nfm` from left to right in `rings-teaser.mp4`. All three panels use the same 624 × 504 crop at (480, 128) and retain all 706 frames at 50 fps. A single video keeps the panels in sync through seeking and looping. The full five-method comparison retains the original framing and color scales.
 
 Run `node --test` with Node.js 20 or later to check the page assets, scene inventory, and synchronized playback controls. Node.js is only needed for the tests.
 

@@ -60,13 +60,25 @@
   <main>
     <figure class="hero teaser">
       <div class="teaser-frame">
-        <video id="hero-video" width="1920" height="864" preload="none" muted loop playsinline
-          poster="static/images/karman-ours.jpg" src="static/videos/karman-ours.mp4"
-          aria-label="Red and blue vortices shed alternately behind a circular cylinder"></video>
-        <button type="button" id="hero-toggle" aria-label="Play preview" hidden></button>
+        <div class="teaser-methods" id="teaser-methods">
+          <span><strong>SimDFKs</strong> <small>4 leaps</small></span>
+          <span>Gaussian Fluids <small>3 leaps</small></span>
+          <span>Neural Flow Maps <small>2 leaps</small></span>
+        </div>
+        <video id="hero-video" width="1896" height="504" preload="metadata" muted loop playsinline
+          poster="static/images/rings-teaser.jpg" src="static/videos/rings-teaser.mp4"
+          aria-label="Side-by-side simulations of leapfrogging vortex rings in 3D"
+          aria-describedby="teaser-methods"></video>
+        <div class="teaser-controls">
+          <button type="button" id="hero-toggle" aria-label="Play preview" hidden></button>
+          <input class="seek" id="hero-seek" type="range" min="0" max="14.10" step="0.02" value="0"
+            aria-label="Vortex ring comparison time in seconds">
+          <span class="time-readout" id="hero-time">0.00s / 14.12s</span>
+        </div>
       </div>
       <figcaption class="subtitle has-text-centered">
-        SimDFKs captures the alternating vortices in a <a href="#karman">Kármán vortex street</a>.
+        In 3D vortex leapfrogging, each passage of one ring through the other counts as a leap.
+        <a href="#leapfrog-3d">Compare all five methods →</a>
       </figcaption>
     </figure>
 

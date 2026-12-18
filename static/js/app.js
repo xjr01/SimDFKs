@@ -6,6 +6,8 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hero = document.getElementById("hero-video");
   const heroToggle = document.getElementById("hero-toggle");
+  const heroSeek = document.getElementById("hero-seek");
+  const heroTime = document.getElementById("hero-time");
   let fullscreenItem = null;
   let heroManualPause = reducedMotion.matches;
   let heroVisible = false;
@@ -292,8 +294,25 @@
   function startHero() {
     hero.play().catch(() => updateHero());
   }
-  // Open on the developed wake. The next loop shows the flow from the start.
-  hero.addEventListener("loadedmetadata", () => { hero.currentTime = 5; }, { once: true });
+  // The three panels are encoded together, so every seek lands on one shared frame.
+  const updateHeroTime = () => {
+    if (!Number.isFinite(hero.duration)) return;
+    heroSeek.value = hero.currentTime;
+    heroSeek.style.setProperty("--progress", `${100 * hero.currentTime / hero.duration}%`);
+    heroTime.textContent = `${formatTime(hero.currentTime)} / ${formatTime(hero.duration)}`;
+  };
+  function initHeroTime() {
+    // With autoplay disabled, match the timeline to the poster at frame 440.
+    if (reducedMotion.matches && hero.paused && hero.currentTime === 0) hero.currentTime = 8.8;
+    updateHeroTime();
+  }
+  if (hero.readyState >= 1) initHeroTime();
+  else hero.addEventListener("loadedmetadata", initHeroTime, { once: true });
+  hero.addEventListener("timeupdate", updateHeroTime);
+  heroSeek.addEventListener("input", () => {
+    hero.currentTime = Number(heroSeek.value);
+    updateHeroTime();
+  });
   hero.addEventListener("play", updateHero);
   hero.addEventListener("pause", updateHero);
   hero.addEventListener("click", () => heroToggle.click());

@@ -37,12 +37,22 @@ test("all six video topics are linked, with unique scene and clip IDs", () => {
 
 test("each video has a playable source file, poster and timing metadata", () => {
   const onDisk = fs.readdirSync(path.join(root, "static/videos")).sort();
-  assert.deepEqual(onDisk, videos.map(video => video.id + ".mp4").sort());
+  assert.deepEqual(onDisk, [...videos.map(video => video.id + ".mp4"), "rings-teaser.mp4"].sort());
   for (const v of videos) {
     checkAsset("static/images/" + v.id + ".jpg");
     checkAsset("static/videos/" + v.id + ".mp4");
     assert.ok(v.width > 0 && v.height > 0 && v.fps > 0 && v.duration > 0, v.id);
   }
+});
+
+test("the teaser compares three 50 fps ring sequences and links to all five methods", () => {
+  const teaser = html.match(/<figure class="hero teaser">([\s\S]*?)<\/figure>/)[1];
+  assert.match(teaser, /SimDFKs[\s\S]*4 leaps[\s\S]*Gaussian Fluids[\s\S]*3 leaps[\s\S]*Neural Flow Maps[\s\S]*2 leaps/);
+  assert.ok(teaser.includes('src="static/videos/rings-teaser.mp4"'));
+  assert.ok(teaser.includes('poster="static/images/rings-teaser.jpg"'));
+  assert.ok(teaser.includes('href="#leapfrog-3d"'));
+  assert.ok(teaser.includes('step="0.02"'));
+  assert.equal(groups.find(group => group.id === "rings-comparison").videos.length, 5);
 });
 
 test("paper, local fonts and browser resources use relative, case-correct links", () => {

@@ -45,7 +45,7 @@ function setup() {
   document.getElementById = id => nodes.find(node => node.id === id) || null;
   document.querySelectorAll = () => [];
   document.hidden = false;
-  for (const id of ["chapters", "hero-video", "hero-toggle"]) {
+  for (const id of ["chapters", "hero-video", "hero-toggle", "hero-seek", "hero-time"]) {
     const node = new Element(id === "hero-video" ? "video" : "div");
     node.id = id;
     node.isConnected = true;
@@ -71,6 +71,23 @@ function setup() {
 
 async function settle() { for (let i = 0; i < 12; i++) await Promise.resolve(); }
 const click = node => node.dispatchEvent(new Event("click"));
+
+test("the reduced-motion teaser starts on its poster and seeking preserves pause", () => {
+  const { document } = setup();
+  const video = document.getElementById("hero-video");
+  const seek = document.getElementById("hero-seek");
+  const time = document.getElementById("hero-time");
+  assert.equal(video.currentTime, 8.8);
+  video.duration = 14.12;
+  seek.value = "7.04";
+  seek.dispatchEvent(new Event("input"));
+  assert.equal(video.currentTime, 7.04);
+  assert.equal(time.textContent, "7.04s / 14.12s");
+  assert.ok(video.paused);
+  video.currentTime = 0;
+  video.dispatchEvent(new Event("timeupdate"));
+  assert.equal(time.textContent, "0.00s / 14.12s");
+});
 
 test("clock updates keep the play button target stable and Pause stops every video", async () => {
   const { groups, nodes } = setup();

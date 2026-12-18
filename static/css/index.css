@@ -71,19 +71,34 @@ sup { font-size: .68em; line-height: 0; margin: 0 .12em; }
 .publication-links .button { font-family: "Noto Sans", sans-serif; text-decoration: none; }
 .publication-links .button .icon { width: 1.14em; height: 1.14em; }
 .teaser { padding: 0 1.5rem; }
-.teaser-frame { width: min(100%, 768px); margin: auto; position: relative; }
+.teaser-frame { width: min(100%, 960px); margin: auto; }
+.teaser-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .633%;
+  text-align: center;
+  align-items: end;
+  font-weight: 500;
+  font-size: 1.12rem;
+  color: var(--ink);
+  margin-bottom: .55rem;
+}
+.teaser-methods strong { color: var(--blue); font-weight: 600; }
+.teaser-methods small { color: var(--muted); font-size: .88em; font-weight: 400; }
+.teaser-methods small::before { content: "·"; margin-right: .4em; }
 #hero-video { display: block; width: 100%; height: auto; cursor: pointer; }
+.teaser-controls { display: flex; gap: .85rem; align-items: center; margin-top: .55rem; }
+.teaser-controls .time-readout { font-family: "Noto Sans", sans-serif; }
 #hero-toggle {
-  position: absolute;
-  right: .55rem;
-  bottom: .55rem;
+  flex: none;
   border-radius: 50%;
   background: rgb(30 35 39 / 78%);
   color: white;
   padding: .52rem;
 }
 #hero-toggle:hover { background: var(--ink); }
-.teaser .subtitle { font-size: 1.18rem; margin-top: 1.2rem; text-wrap: balance; }
+.teaser .subtitle { font-size: 1.14rem; margin: 1rem auto 0; text-wrap: balance; }
+.teaser .subtitle a { display: block; font-size: .92em; margin-top: .35rem; }
 #abstract { padding-top: 3.5rem; padding-bottom: 2.5rem; }
 #abstract .content { line-height: 1.65; }
 #abstract .content p:not(:last-child) { margin-bottom: .8em; }
@@ -266,6 +281,9 @@ sup { font-size: .68em; line-height: 0; margin: 0 .12em; }
   .video-grid { --gap: .9rem; }
 }
 @media (max-width: 780px) {
+  .teaser-methods { font-size: clamp(.68rem, 3.3vw, 1.1rem); line-height: 1.25; }
+  .teaser-methods small { display: block; margin-top: .16rem; }
+  .teaser-methods small::before { content: none; }
   :root { --nav-height: 84px; }
   header .hero-body { padding: 2.3rem 1.2rem 1.75rem; }
   .affiliations { font-size: 1rem; }
@@ -303,7 +321,9 @@ sup { font-size: .68em; line-height: 0; margin: 0 .12em; }
   .publication-links { gap: .35rem; }
   .publication-links .button { padding: .55rem .82rem; font-size: .88rem; }
   .teaser .subtitle { font-size: 1rem; margin-top: .8rem; }
-  #hero-toggle { padding: .48rem; font-size: .88rem; right: .2rem; bottom: .2rem; }
+  #hero-toggle { padding: .48rem; font-size: .88rem; }
+  .teaser-controls { gap: .55rem; margin-top: .35rem; }
+  .teaser-controls .time-readout { font-size: .73rem; min-width: 6rem; }
   #abstract { padding-block: 2.5rem 1rem; }
   #abstract .content.has-text-justified { text-align: left !important; }
   .chapters-nav { grid-template-columns: .92fr 1.12fr 1.18fr; }
