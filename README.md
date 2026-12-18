@@ -2,9 +2,9 @@
 
 Jingrui Xing, Yizao Tang, Xingyu Ni, Mengyu Chu, and Baoquan Chen
 
-[Paper (PDF)](static/paper/SimDFKs.pdf) · [Project page source](index.html)
+[Paper (PDF)](https://xjr01.github.io/files/SimDFKs.pdf) · [Project page source](index.html)
 
-This repository contains the project page, the paper, a synchronized teaser, and 27 videos across ten simulation and recovery scenes. The page loads its fonts, styles, scripts, posters, and videos locally. Open `index.html` to preview it. There is no build step, package installation, or Git LFS dependency.
+This repository contains the project page, a synchronized teaser, and 27 videos across ten simulation and recovery scenes. The PDF is hosted on Jingrui Xing’s personal website. The page loads its fonts, styles, scripts, posters, and videos locally. Open `index.html` to preview it. There is no build step, package installation, or Git LFS dependency.
 
 ## Publish with GitHub Pages
 

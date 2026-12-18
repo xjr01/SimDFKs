@@ -55,7 +55,15 @@ test("the teaser compares three 50 fps ring sequences and links to all five meth
   assert.equal(groups.find(group => group.id === "rings-comparison").videos.length, 5);
 });
 
-test("paper, local fonts and browser resources use relative, case-correct links", () => {
+test("the Paper button, citation metadata and README link to the homepage PDF", () => {
+  const pdf = "https://xjr01.github.io/files/SimDFKs.pdf";
+  assert.ok(html.includes('href="' + pdf + '"'));
+  assert.ok(html.includes('name="citation_pdf_url" content="' + pdf + '"'));
+  assert.ok(fs.readFileSync(path.join(root, "README.md"), "utf8").includes("](" + pdf + ")"));
+  assert.ok(!fs.readdirSync(path.join(root, "static"), { recursive: true }).some(name => /\.pdf$/i.test(name)));
+});
+
+test("local fonts and browser resources use relative, case-correct links", () => {
   for (const [, url] of html.matchAll(/(?:src|poster|href)="([^"]+)"/g)) {
     if (!url.startsWith("#") && !url.startsWith("https://")) checkAsset(url);
   }
@@ -66,7 +74,6 @@ test("paper, local fonts and browser resources use relative, case-correct links"
   }
   const title = html.match(/<title>(.+)<\/title>/)[1];
   assert.equal(html.match(/<h1[^>]+>(.+)<\/h1>/)[1].replace(/<[^>]+>/g, ""), title);
-  assert.ok(html.includes('href="static/paper/SimDFKs.pdf"'));
 });
 
 test("the reference comparisons and special playback rates are preserved", () => {
