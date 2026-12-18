@@ -106,7 +106,6 @@ sup { font-size: .68em; line-height: 0; margin: 0 .12em; }
 /* Topic navigation and scenes */
 #demos { padding-top: 2rem; padding-bottom: 0; }
 #videos-heading { margin-bottom: .75rem; }
-.videos-intro { margin-bottom: 1rem; }
 .chapters-nav {
   display: flex;
   gap: .6rem;
