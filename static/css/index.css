@@ -346,6 +346,10 @@ sup { font-size: .68em; line-height: 0; margin: 0 .12em; }
   .video-detail, .playback-hint { font-size: .8rem; }
   #citation pre { padding: 1rem; font-size: .76rem; }
 }
+@media (max-width: 440px) {
+  .publication-links { display: grid; grid-template-columns: repeat(2, minmax(0, 7rem)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
